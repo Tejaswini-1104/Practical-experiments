@@ -1,0 +1,22 @@
+background
+{ linear-gradient: (135deg, #5145cd, #9b59b6);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #3023ae, #743b91);
+}
+
+button:focus-visible {
+    outline: 3px solid #9c681a;
+    outline-offset: 3px;
+}
+
+footer {
+    text-align: center;
+    color: #333;
+    padding: 20px;
+}
