@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Dashboard</title>
+
+    <style>
+        /* Common CSS Variables */
+        :root {
+            --primary-color: #5b5bd6;
+            --bg-color: #b9bbc4;
+            --card-bg: #ffffff;
+            --text-color: #020220;
+            --border-color: #e0e2ef;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --spacing: 20px;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --primary-color: #a5a5ff;
+            --bg-color: #171827;
+            --card-bg: #25263a;
+            --text-color: #f4f4ff;
+            --border-color: #41425a;
+            --shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: background 0.4s, color 0.4s;
+        }
+
+        /* Header */
+        header {
+            background: var(--card-bg);
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            color: var(--primary-color);
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            opacity: 0.85;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid orange;
+            outline-offset: 4px;
+        }
+
+        /* Main Dashboard */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        /* Cards Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: var(--spacing);
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            container-type: inline-size;
+            animation: appear 0.7s ease both;
+            transition: transform 0.3s, background 0.4s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .card a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* :has() selector */
+        .card:has(a:hover) {
+            border: 2px solid var(--primary-color);
+        }
+
+        /* Container Query */
+        @container (max-width: 280px) {
+            .card h2 {
+                font-size: 18px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+        }
+
+        /* Entrance Animation */
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Navigation */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+
+    <header>
+        <div class="logo">🎓 Smart Campus</div>
+
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Events</a>
+            <a href="#">Clubs</a>
+            <a href="#">Services</a>
+        </nav>
+
+        <button onclick="toggleTheme()" id="themeBtn">
+             Dark Mode
+        </button>
+    </header>
+
+    <main class="container">
+
+        <div class="heading">
+            <h1>Welcome to Smart Campus</h1>
+            <p>Stay connected with everything happening on campus.</p>
+        </div>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <h2> Campus Events</h2>
+                <p>Explore upcoming workshops, cultural programs and technical events happening at our university.</p>
+                <a href="#">View Events →</a>
+            </div>
+
+            <div class="card">
+                <h2>Student Clubs</h2>
+                <p>Join different student clubs, share your interests and participate in exciting activities.</p>
+                <a href="#">Explore Clubs →</a>
+            </div>
+
+            <div class="card">
+                <h2>Announcements</h2>
+                <p>Get the latest university updates, examination schedules and important student notices.</p>
+                <a href="https://lms.kluniversity.in/mod/forum/view.php?id=143720">Read Announcements →</a>
+            </div>
+
+            <div class="card">
+                <h2> Campus Services</h2>
+                <p>Find useful campus services such as library facilities, transport, cafeteria and student support.</p>
+                <a href="#">View Services →</a>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const button = document.getElementById("themeBtn");
+
+            if (body.getAttribute("data-theme") === "light") {
+                body.setAttribute("data-theme", "dark");
+                button.innerHTML = " Light Mode";
+            } else {
+                body.setAttribute("data-theme", "light");
+                button.innerHTML = " Dark Mode";
+            }
+        }
+    </script>
+
+</body>
+</html>
